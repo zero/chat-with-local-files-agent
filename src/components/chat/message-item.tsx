@@ -78,7 +78,7 @@ export function MessageItem({ message }: MessageItemProps) {
 
       <div
         className={cn(
-          "flex max-w-[80%] flex-col gap-3",
+          "flex max-w-[80%] min-w-0 flex-col gap-3 overflow-hidden",
           isUser ? "items-end" : "items-start"
         )}
       >
@@ -107,7 +107,7 @@ export function MessageItem({ message }: MessageItemProps) {
             try {
               const chartConfig: ChartConfig = JSON.parse(block.content);
               return (
-                <div key={index} className="w-full min-w-[400px] rounded-xl border bg-card p-4">
+                <div key={index} className="w-full max-w-full overflow-x-auto rounded-xl border bg-card p-4">
                   <ChartRenderer config={chartConfig} />
                 </div>
               );
@@ -122,7 +122,7 @@ export function MessageItem({ message }: MessageItemProps) {
 
           if (block.type === "mindmap") {
             return (
-              <div key={index} className="w-full min-w-[400px] rounded-xl border bg-card p-4">
+              <div key={index} className="w-full max-w-full overflow-x-auto rounded-xl border bg-card p-4">
                 <MindmapRenderer content={block.content} />
               </div>
             );
